@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Case for Neurosymbolic Systems Engineering"
-seo_description: "Formal modeling was held back by cost. Generative AI changes that when the ontology acts as a contract a reasoner can verify: neurosymbolic SE."
+seo_description: "Formal modeling was held back by cost. Generative AI changes that when the ontology acts as a contract a reasoner can verify. The case for the practice."
 date: 2026-09-04 12:00:00 +0300
 author: "Maged Elaasar"
 categories: [insights]
@@ -21,7 +21,7 @@ Two things change that equation, and they compound. Viewpoints stop being bespok
 
 The second one alone is not enough, and a general-purpose assistant bolted beside a modeling tool is worse than not enough. In mission-critical engineering it introduces a new problem: content that reads as authoritative, produced faster than any review process was designed to absorb. Speed without accountability is a liability rather than a capability.
 
-What changes the picture is neural AI and symbolic reasoning operating together around a formal engineering model, under a shared contract. We call that practice **Neurosymbolic Systems Engineering**.
+What changes the picture is neural AI and symbolic reasoning operating together around a formal engineering model, under a shared contract. We call that practice [**Neurosymbolic Systems Engineering**](/neurosymbolic-systems-engineering).
 
 ## Two very different kinds of intelligence
 

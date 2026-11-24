@@ -29,6 +29,10 @@ image: "/assets/images/blog/ontological-uaf-social.jpg"
     display: block; font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase; color: #0fb9a8; margin-bottom: 6px;
   }
+  .uaf-compare { width: 100%; margin: 6px 0 22px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  .uaf-compare th, .uaf-compare td { padding: 10px 12px; border-bottom: 1px solid rgba(16, 26, 46, 0.08); text-align: left; vertical-align: top; }
+  .uaf-compare thead th { font-family: 'Space Grotesk', sans-serif; color: #1d2838; border-bottom: 2px solid #0fb9a8; }
+  .uaf-compare tbody th { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: #1d2838; white-space: nowrap; }
   .uaf-part h3 { font-size: 20px; margin: 0 0 8px; color: #1d2838; }
   .uaf-part p { margin: 0; font-size: 15px; line-height: 1.65; color: #5a6572; }
 </style>
@@ -49,6 +53,20 @@ image: "/assets/images/blog/ontological-uaf-social.jpg"
           <li><strong>UAFML</strong>: the UAF Modeling Language, the SysML profile that realizes the DMM in SysML tools.</li>
           <li><strong>OML</strong>: the <a href="/why-oml-and-not-just-owl">Ontological Modeling Language</a>, a description-logic modeling language designed for engineering, and the language of OML Code.</li>
         </ul>
+
+        <h2>What is UAFML?</h2>
+        <p><strong>UAFML</strong>, the UAF Modeling Language, is the SysML profile that implements UAF in SysML tools. The specification describes it as <em>"the standard implementation of the UAF DMM,"</em> created by mapping each DMM concept and relationship to a corresponding stereotype (§6.3).</p>
+        <p>The difference matters in practice. The DMM is normative but has no machine-readable form: it is prose and diagrams. UAFML ships as a machine-readable profile, so it is what tool vendors and modelers most often build against. Both are large, and keeping them aligned by hand is hard.</p>
+        <table class="uaf-compare">
+          <thead><tr><th></th><th>UAF DMM</th><th>UAFML</th></tr></thead>
+          <tbody>
+            <tr><th>What it is</th><td>Platform-independent domain metamodel</td><td>SysML profile of stereotypes</td></tr>
+            <tr><th>Form</th><td>Prose and diagrams</td><td>Machine-readable profile</td></tr>
+            <tr><th>Role</th><td>Defines what UAF concepts mean</td><td>Realizes them in SysML tools</td></tr>
+            <tr><th>In this series</th><td>Rendered as an OML ontology</td><td>Used to cross-check that ontology</td></tr>
+          </tbody>
+        </table>
+        <p>Rendering the DMM as an ontology and checking it against UAFML on <a href="/oml-code">OML Code</a> compares the two statement by statement. For UAF 1.3, that cross-check surfaced a handful of small divergences, such as a relationship whose ends are typed differently in the DMM and in UAFML, and a DMM concept that appears in the profile under a different name. <a href="/towards-an-ontological-implementation-of-uaf-part-5">Part 5</a> lists them as a checklist for maintainers.</p>
 
         <h2>The series</h2>
         {% assign parts = site.posts | where: "series", "Towards an Ontological Implementation of UAF" | sort: "series_part" %}

@@ -112,7 +112,7 @@ Ontology-based MBSE does not require a big-bang migration. The teams that succee
 
 Each step delivers something useful on its own, and each one makes the next cheaper.
 
-For teams that want to build these skills together, our Neurosymbolic Systems Engineering training program covers the whole path, from first vocabulary to reasoning, analysis, governed AI assistance, and models at scale, through hands-on exercises and a full project with feedback. It runs asynchronously, live online, or onsite.
+For teams that want to build these skills together, our [Neurosymbolic Systems Engineering](/neurosymbolic-systems-engineering) [training program](https://academy.modelware.io/courses/nsse) covers the whole path, from first vocabulary to reasoning, analysis, governed AI assistance, and models at scale, through hands-on exercises and a full project with feedback. It runs asynchronously, live online, or onsite.
 
 ---
 

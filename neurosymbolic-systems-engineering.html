@@ -1,7 +1,227 @@
 ---
-layout: redirect
+layout: default
 title: "Neurosymbolic Systems Engineering"
-permalink: /neurosymbolic-systems-engineering/
-redirect_to: /the-case-for-neurosymbolic-systems-engineering
-sitemap: false
+seo_title: "Neurosymbolic Systems Engineering: What It Is"
+seo_description: "Neurosymbolic Systems Engineering pairs generative AI with a symbolic reasoner around a formal, ontology-based model, so every AI proposal can be verified."
+description: "Neural AI and symbolic reasoning working together around a formal engineering model, under a shared ontological contract."
+header_dark: true
+permalink: /neurosymbolic-systems-engineering
+image: "/assets/images/blog/case-for-neurosymbolic-se-social.jpg"
+last_modified_at: 2026-11-24
 ---
+
+{% include page_header.html %}
+
+<style>
+  /* min-width: 0 lets the flex column shrink so the wide diagram scrolls inside its own box */
+  .nse { font-size: 16.5px; line-height: 1.8; color: #46505c; min-width: 0; }
+  .nse h2 { font-size: 28px; line-height: 1.3; margin: 48px 0 14px; }
+  .nse h3 { font-size: 19px; line-height: 1.4; margin: 0 0 6px; color: #1d2838; }
+  .nse-def {
+    margin: 0 0 34px; padding: 24px 28px;
+    border-left: 4px solid #0fb9a8; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(15,185,168,0.07), rgba(139,92,246,0.06));
+  }
+  .nse-label {
+    display: block; font-family: 'Space Grotesk', sans-serif;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #0fb9a8; margin-bottom: 8px;
+  }
+  .nse-def p {
+    font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.55;
+    color: #1d2838; font-weight: 500; margin: 0;
+  }
+  .nse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0 8px; }
+  @media (max-width: 767px) { .nse-grid { grid-template-columns: 1fr; } }
+  .nse-card {
+    padding: 22px 24px; border-radius: 12px; background: #fff;
+    border: 1px solid rgba(16,26,46,0.08); box-shadow: 0 10px 24px rgba(16,26,46,0.06);
+  }
+  .nse-card.purple { border-top: 4px solid #8b5cf6; }
+  .nse-card.teal { border-top: 4px solid #0fb9a8; }
+  .nse-card.navy { border-top: 4px solid #101a2e; }
+  .nse-card.amber { border-top: 4px solid #f0a030; }
+  .nse-card p { margin: 0; font-size: 15px; line-height: 1.65; color: #5a6572; }
+  .nse-figure { margin: 30px 0 10px; }
+  .nse-figure .nse-svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nse-figure svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  .nse-figure figcaption { margin-top: 10px; font-size: 13.5px; color: #74808f; text-align: center; line-height: 1.55; }
+  .nse ol.nse-criteria { padding-left: 0; list-style: none; counter-reset: c; }
+  .nse ol.nse-criteria li {
+    counter-increment: c; position: relative; padding: 16px 0 16px 52px;
+    border-top: 1px solid rgba(16,26,46,0.08);
+  }
+  .nse ol.nse-criteria li:first-child { border-top: 0; }
+  .nse ol.nse-criteria li::before {
+    content: counter(c); position: absolute; left: 0; top: 16px;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #101a2e; color: #6ee7db; text-align: center; line-height: 34px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  }
+  .nse-terms { margin: 0; padding: 0; list-style: none; }
+  .nse-terms li { padding: 14px 0; border-top: 1px solid rgba(16,26,46,0.08); }
+  .nse-terms li:first-child { border-top: 0; }
+  .nse-terms strong, .nse-card strong { font-family: 'Space Grotesk', sans-serif; color: #1d2838; }
+  .nse-links { margin: 0; padding: 0; list-style: none; }
+  .nse-links li { padding: 6px 0; }
+  .nse-links li a { font-weight: 600; }
+  .nse-links li span { color: #74808f; font-size: 15px; }
+</style>
+
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 nse">
+
+        <div class="nse-def">
+          <span class="nse-label">Definition</span>
+          <p>Neurosymbolic Systems Engineering is the practice of engineering complex systems with neural AI and symbolic reasoning operating together around a formal engineering model, under a shared contract defined by an ontology.</p>
+        </div>
+
+        <p>The neural side, a generative AI assistant, interprets an engineer's intent and proposes model content. The symbolic side, an automated reasoner, derives what that content implies and checks it for consistency. The ontology fixes the vocabulary both sides must use, so every AI proposal becomes a formal statement that can be verified, and every reasoner result becomes feedback the AI and the engineer can act on.</p>
+
+        <h2>Why it matters now</h2>
+        <p>Formal modeling in systems engineering was never held back by doubt about whether it works. A model with explicit semantics lets a reasoner derive what was never stated, detect contradictions, and answer questions across disciplines. What kept it a specialist practice was cost: bespoke viewpoints for each concern, query languages for every new question, and experts fluent in both the domain and the formalism.</p>
+        <p>Two shifts change that, and they compound. Viewpoints become <a href="/oml-code/capabilities/declarative-methodology">declarative artifacts</a>, so presenting the model in an engineer's own terms is configuration rather than a project. And generative AI can draft model content and answer questions about it directly. On its own, though, an AI assistant bolted beside a modeling tool produces content that reads as authoritative faster than any review process can absorb. Neurosymbolic Systems Engineering is the arrangement that keeps that speed accountable.</p>
+
+        <h2>How it works</h2>
+        <p>Four parts, each doing what it is genuinely good at.</p>
+
+        <div class="nse-grid">
+          <div class="nse-card purple">
+            <h3>Neural AI: interpretive</h3>
+            <p>Turns intent into candidate model content, maps unstructured documents into the model, and explains complex dependencies in plain language. Judgment under ambiguity, not an arbiter of formal truth.</p>
+          </div>
+          <div class="nse-card teal">
+            <h3>Symbolic reasoner: exact</h3>
+            <p>Evaluates consistency, enforces constraints, and computes entailments over explicitly represented knowledge. Precise computation, with no opinion about what merely sounds plausible.</p>
+          </div>
+          <div class="nse-card navy">
+            <h3>Ontology: the contract</h3>
+            <p>Defines the concepts, relationships, and constraints through which an AI interpretation becomes a formal engineering statement, and a reasoner's conclusion becomes meaningful feedback.</p>
+          </div>
+          <div class="nse-card amber">
+            <h3>System model: where the contract is exercised</h3>
+            <p>The evolving body of engineering knowledge governed by the ontology. Unlike documents handed to an AI as context, it is something the AI can be <em>wrong against</em>.</p>
+          </div>
+        </div>
+
+        <figure class="nse-figure">
+          <div class="nse-svg-wrap">
+            <svg viewBox="0 0 760 350" role="img" aria-labelledby="nse-fig-title nse-fig-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="nse-fig-title">The Neurosymbolic Systems Engineering loop</title>
+              <desc id="nse-fig-desc">The engineer expresses intent to the neural AI, which submits formal proposals to the ontology-governed system model. The symbolic reasoner derives consequences from the model and returns entailments, violations, and query results to the AI, which explains them to the engineer. The engineer can also inspect and edit the model directly through viewpoints.</desc>
+              <defs>
+                <marker id="nse-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#5d6b7e"/>
+                </marker>
+              </defs>
+              <g font-family="Space Grotesk, Inter, sans-serif" text-anchor="middle">
+                <!-- Engineer -->
+                <rect x="285" y="8" width="190" height="60" rx="12" fill="#fff" stroke="#101a2e" stroke-width="1.5"/>
+                <text x="380" y="34" font-size="17" font-weight="600" fill="#101a2e">Engineer</text>
+                <text x="380" y="54" font-size="13" fill="#5d6b7e">intent and decisions</text>
+                <!-- Neural AI -->
+                <rect x="10" y="150" width="200" height="80" rx="12" fill="#f3efff" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="110" y="183" font-size="17" font-weight="600" fill="#4c2fa8">Neural AI</text>
+                <text x="110" y="205" font-size="13" fill="#5d6b7e">interprets and proposes</text>
+                <!-- Ontology + model -->
+                <rect x="280" y="140" width="200" height="100" rx="12" fill="#101a2e"/>
+                <text x="380" y="178" font-size="17" font-weight="600" fill="#ffffff">Ontology + model</text>
+                <text x="380" y="200" font-size="13" fill="#6ee7db">the shared contract</text>
+                <text x="380" y="220" font-size="12" fill="#a9b6c8">formal semantics</text>
+                <!-- Reasoner -->
+                <rect x="550" y="150" width="200" height="80" rx="12" fill="#e7f8f6" stroke="#0fb9a8" stroke-width="2"/>
+                <text x="650" y="183" font-size="17" font-weight="600" fill="#0b7d72">Symbolic reasoner</text>
+                <text x="650" y="205" font-size="13" fill="#5d6b7e">derives and checks</text>
+              </g>
+              <g fill="none" stroke="#5d6b7e" stroke-width="1.6">
+                <!-- engineer <-> AI -->
+                <path d="M285,38 H110 V146" marker-start="url(#nse-arrow)" marker-end="url(#nse-arrow)"/>
+                <!-- engineer <-> model (viewpoints) -->
+                <path d="M380,72 V136" marker-start="url(#nse-arrow)" marker-end="url(#nse-arrow)"/>
+                <!-- AI -> model -->
+                <path d="M210,190 H276" marker-end="url(#nse-arrow)"/>
+                <!-- model -> reasoner -->
+                <path d="M480,190 H546" marker-end="url(#nse-arrow)"/>
+                <!-- reasoner -> AI feedback -->
+                <path d="M650,230 V300 H110 V234" marker-end="url(#nse-arrow)" stroke="#0fb9a8" stroke-width="2"/>
+              </g>
+              <g font-family="Inter, sans-serif" font-size="12.5" fill="#5d6b7e" text-anchor="middle">
+                <text x="200" y="30">asks, reviews explanations</text>
+                <text x="430" y="110" text-anchor="start">viewpoints</text>
+                <text x="243" y="180">proposes</text>
+                <text x="513" y="180">evaluates</text>
+                <text x="380" y="324" fill="#0b7d72" font-weight="600">entailments, violations, query results</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>A closed loop: what the reasoner finds shapes what the AI does next, and the engineer decides.</figcaption>
+        </figure>
+
+        <h2>The loop in practice</h2>
+        <p>An engineer asks: <em>what breaks if we double the power output on the primary payload bus?</em> The assistant resolves the question through the ontology (which bus, which power constraints, which downstream components) and submits it to the model as a formal proposal rather than prose. The <a href="/oml-code/capabilities/automated-reasoning">reasoner</a> derives the implicit dependencies and finds that the extra current violates a thermal dissipation constraint on an adjacent flight controller. The assistant renders that result in engineering terms, the engineer inspects the affected part of the model in the viewpoint for that concern, and decides between upgrading the heat sink and re-routing the power.</p>
+        <p>Remove any participant and the loop fails: without the ontology the question cannot be made checkable, without the reasoner the violation goes unmentioned, without the assistant the engineer must phrase the question formally, and without the engineer nothing decides which trade-off is acceptable.</p>
+
+        <h2>Four criteria</h2>
+        <p>To keep the term from becoming another loose label for AI in engineering, a practice qualifies only if it meets all four.</p>
+        <ol class="nse-criteria">
+          <li><strong>Formal engineering knowledge.</strong> System knowledge carries explicit, machine-interpretable semantics defined by an ontology, not prose and not diagrams whose meaning lives in the reader's head.</li>
+          <li><strong>A symbolic reasoner in the loop.</strong> Consequences are derived and consistency is evaluated mechanically. Syntax and schema checks do not count: well-formedness is not consistency.</li>
+          <li><strong>Ontological participation.</strong> The AI reads, interprets, and proposes strictly through the ontology's vocabulary, rather than emitting content alongside the engineering work.</li>
+          <li><strong>A closed feedback loop.</strong> Reasoner results (entailments, constraint failures, query output) shape what the AI does next, rather than acting as a pass/fail filter at the end of a pipeline.</li>
+        </ol>
+
+        <h2>How it relates to other approaches</h2>
+        <div class="nse-grid">
+          <div class="nse-card teal">
+            <h3>Ontology-based MBSE</h3>
+            <p>The foundation. <a href="/ontology-based-mbse">Ontology-based MBSE</a> gives the modeling method and the system model formal semantics. Neurosymbolic Systems Engineering adds generative AI that works through that ontology, in a closed loop with the reasoner.</p>
+          </div>
+          <div class="nse-card navy">
+            <h3>Tool-centric MBSE</h3>
+            <p>A SysML tool validates structure, not meaning: it catches a malformed model, not a well-formed one that contradicts itself. Formal semantics are what let a reasoner, and therefore the loop, work at all.</p>
+          </div>
+          <div class="nse-card purple">
+            <h3>Retrieval-augmented generation</h3>
+            <p>RAG gives an assistant evidence drawn from documents, which can only fail to support a claim. A formal model can contradict it, which makes the assistant's mistakes observable instead of latent.</p>
+          </div>
+          <div class="nse-card amber">
+            <h3>Generate-then-validate</h3>
+            <p>An assistant writes, a checker approves or rejects, and nothing informs the next attempt. Useful, but the reasoner acts as a filter rather than a participant, so it fails the fourth criterion.</p>
+          </div>
+        </div>
+
+        <h2>Key terms</h2>
+        <ul class="nse-terms">
+          <li><strong>Ontology</strong>: a formal definition of the concepts, relationships, and constraints of a domain, with logic-based semantics a machine can act on.</li>
+          <li><strong>Reasoner</strong>: software that computes what a model logically implies and detects contradictions. See <a href="/what-a-dl-reasoner-knows">what a reasoner knows that you did not write down</a>.</li>
+          <li><strong>Entailment</strong>: a fact that necessarily follows from what the model states, even though nobody wrote it down.</li>
+          <li><strong>Viewpoint</strong>: a presentation of the model in an engineer's own terms for a specific concern, for reviewing and editing without touching syntax.</li>
+          <li><strong>Methodology-as-code</strong>: an engineering method (vocabularies, patterns, viewpoints, analyses) captured as a versioned, declarative artifact that people and machines can both act on.</li>
+          <li><strong>OML</strong>: the <a href="/why-oml-and-not-just-owl">Ontological Modeling Language</a>, a modeling language for engineering with OWL 2 DL semantics underneath.</li>
+        </ul>
+
+        <h2>Put it into practice</h2>
+        <p><a href="/oml-code">OML Code</a> is our platform for Neurosymbolic Systems Engineering. It provides <a href="/oml-code/capabilities/formal-knowledge-representation">formal knowledge representation</a> in OML, <a href="/oml-code/capabilities/automated-reasoning">automated reasoning</a>, <a href="/oml-code/capabilities/structured-querying">structured querying</a>, <a href="/oml-code/capabilities/declarative-methodology">declarative methodology</a>, and an <a href="/oml-code/capabilities/ai-integration">AI agent</a> that works through your ontology, also available to any assistant through the <a href="/oml-code/components/mcp-server">MCP server</a>.</p>
+        <ul class="nse-links">
+          <li><a href="https://academy.modelware.io/courses/nsse">Neurosymbolic Systems Engineering course</a> <span>: an 8-week course from Modelware Academy, from ontological modeling to AI-assisted engineering.</span></li>
+          <li><a href="/events/onto-nexus-forum-2027">onto:Nexus Forum 2027</a> <span>: a free forum on Neurosymbolic Systems Engineering, February 3, 2027 at UCLA and online.</span></li>
+          <li><a href="/research">Research at Modelware Labs</a> <span>: publications, including our <a href="/semantic-web-and-mbse-same-problem">ISWC 2026</a> and <a href="/syntax-is-the-easy-half">MDE Intelligence 2026</a> papers.</span></li>
+          <li><a href="/contact">Talk to us</a> <span>: about bringing Neurosymbolic Systems Engineering to your program.</span></li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul class="nse-links">
+          <li><a href="/the-case-for-neurosymbolic-systems-engineering">The Case for Neurosymbolic Systems Engineering</a> <span>: the full argument behind the practice and its criteria.</span></li>
+          <li><a href="/ontology-based-mbse">Ontology-Based MBSE: What It Is and Why It Matters</a> <span>: the foundation it builds on.</span></li>
+          <li><a href="/what-a-dl-reasoner-knows">What the Reasoner Knows That You Did Not Write Down</a> <span>: entailments, the symbolic half's quiet capability.</span></li>
+          <li><a href="/syntax-is-the-easy-half">Syntax Is the Easy Half</a> <span>: measuring whether AI-generated models follow the method, not just the grammar.</span></li>
+        </ul>
+
+        <p class="mt-4" style="font-size:14.5px;color:#74808f;">A note on the name: we write the phrase out rather than abbreviating it, because the obvious initialisms are already taken in neighboring fields and dropping either half of the compound hides the thing being claimed.</p>
+
+      </div>
+    </div>
+  </div>
+</section>

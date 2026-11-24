@@ -69,4 +69,4 @@ A model you can only read tells you what you wrote. A model a reasoner can analy
 
 ---
 
-*For a worked application of these ideas to a real system model, see [Validating SysML Models Automatically](/validating-sysml-models-with-a-reasoner), and to understand the language underneath, [Why OML and Not Just OWL?](/why-oml-and-not-just-owl)*
+*For a worked application of these ideas to a real system model, see [Validating SysML Models Automatically](/validating-sysml-models-with-a-reasoner), to understand the language underneath, [Why OML and Not Just OWL?](/why-oml-and-not-just-owl), and for the bigger picture, [Ontology-Based MBSE: What It Is and Why It Matters](/ontology-based-mbse).*
