@@ -33,6 +33,15 @@ sysmantic-support:
     Number of users:
     What we need (response times, priority fixes, adoption help):
 
+sysmantic-professional:
+  subject: "Sysmantic Professional"
+  message: |-
+    I am interested in Sysmantic Professional.
+
+    Organization:
+    Number of reviewers:
+    GitHub or GitLab organizations or groups to cover (and the server, if not github.com or gitlab.com):
+
 training-proposal:
   subject: "Training proposal request"
   message: |-

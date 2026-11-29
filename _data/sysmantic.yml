@@ -4,12 +4,14 @@
 #   features, and badges as "New" the features whose `since` equals it. So give a new feature
 #   `since: "<the release that adds it>"`; older badges go away on their own. The version here is
 #   only the fallback, used if GitHub cannot be reached.
+# editions: the rows of the editions table: a `section` heading, or a `feature` with its two
+#   cells (Community, Professional): true (included), false (not included) or a short text.
 # groups: one tab each in the features section. Keep a tab's features to about six;
 #   a snippet is optional (shown beside the list, as typed by a user).
 
 release:
-  version: "0.3.0"
-  date: 2026-11-23
+  version: "0.4.0"
+  date: 2026-11-30
   notes: https://github.com/modelware/sysmantic/releases/latest
 
 groups:
@@ -107,6 +109,39 @@ groups:
 
       sysmantic.verify("MassLimit")
 
+  - id: review
+    name: Review
+    icon: ti-exchange-vertical
+    title: What a change does to the model, not just to its text
+    summary: "Compare two versions of the model as engineering changes, and review pull and merge requests with the views, problems and verdicts each change touches. Free for public repositories: add the workflow on the right, and every pull request gets a semantic review."
+    features:
+      - text: "Changes as a tree of the model: elements added, removed, renamed, moved or changed"
+        since: "0.4.0"
+      - text: "Each change marked in the views that show it, and in its text in both versions"
+        since: "0.4.0"
+      - text: "The problems a change introduces or fixes, and the requirement verdicts it changes"
+        since: "0.4.0"
+      - text: "Compare uncommitted work, branches, tags, commits, merges, files or folders"
+        since: "0.4.0"
+      - text: "Review GitHub pull requests and GitLab merge requests in VS Code or a browser, and publish your comments as one review"
+        since: "0.4.0"
+      - text: "The review page is Sysmantic in the browser: one file, nothing to install, the model stays on the reviewer's machine"
+        since: "0.4.0"
+      - text: "The same comparisons from the command line, and every pull request reviewed in CI by the Sysmantic Review action"
+        since: "0.4.0"
+    snippet_label: .github/workflows/semantic-review.yml
+    snippet: |
+      name: Semantic Review
+      on: pull_request
+      jobs:
+        review:
+          runs-on: ubuntu-latest
+          permissions: { contents: read, pull-requests: write }
+          steps:
+            - uses: actions/checkout@v4
+              with: { fetch-depth: 0 }
+            - uses: modelware/sysmantic-review@v1
+
   - id: agents
     name: AI Agents
     icon: ti-bolt
@@ -116,6 +151,10 @@ groups:
       - text: "Tools to read, compute, query and change the model"
       - text: "Every change answered by its diff and the problems it added or removed"
       - text: "Agents open the standard views for you, and read what they show"
+      - text: "Agents explain a change, read and show it in the views, and preview edits before making them"
+        since: "0.4.0"
+      - text: "Agents draft review comments on a pull request, for you to edit and publish"
+        since: "0.4.0"
         since: "0.3.0"
       - text: "Queries an agent saves appear in your panel, one click to run"
     snippet_label: terminal
@@ -139,3 +178,19 @@ groups:
       sysmantic check
       sysmantic evaluate 'Vehicle::mass' --unit kg
       sysmantic query 'SELECT ?p WHERE { ?p a sysml:Part }'
+
+editions:
+  - feature: "Modeling: editor, checks, values and verdicts, queries"
+    cells: [true, true]
+  - feature: "SysML's standard views"
+    cells: [true, true]
+  - feature: "Notebooks, command line, CI and AI agents"
+    cells: [true, true]
+  - feature: "Semantic diff of any two versions"
+    cells: [true, true]
+  - feature: "Pull request review, public repositories"
+    cells: [true, true]
+  - feature: "Pull request review, private repositories and enterprise servers"
+    cells: [false, true]
+  - feature: "Support"
+    cells: ["GitHub issues", "GitHub issues, enterprise packages"]
