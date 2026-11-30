@@ -3,6 +3,12 @@
 #   product: optional label shown on the card (e.g. "OML Code", "Sysmantic")
 #   playlist: optional playlist id, so YouTube plays the rest of that playlist next
 videos:
+  - id: Il2t4UN9c44
+    title: "Reviewing a SysML v2 repo's pull request"
+    summary: "A real change to Airbus's Apollo 11 model, reviewed by what it does to the model: each change in its views, the requirement verdicts it changes, and comments published to the pull request from CI."
+    product: Sysmantic
+    playlist: PLQJ8YL_T4GC4
+
   - id: QZRdP-I5x-0
     title: "Analyzing a CubeSat's power system with SysML v2"
     summary: "Sysmantic simulates a CubeSat's battery from its SysML v2 model in a Jupyter notebook and writes the results back, so the model decides its own requirements."
