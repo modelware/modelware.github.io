@@ -16,7 +16,7 @@ image: /assets/images/sysmantic-promo.jpg
     .sy-hero h1, .sy-band h2, .sy-band h3, .sy-band h5, .sy-cta h2 { text-transform: none; }
 
     /* ---------- Hero ---------- */
-    .sy-hero.bg-blue { background: #0e1726 !important; padding: 180px 0 0; }
+    .sy-hero.bg-blue { background: #0e1726 !important; padding: 180px 0 96px; }
     .sy-label {
         display: inline-flex;
         align-items: center;
@@ -39,11 +39,6 @@ image: /assets/images/sysmantic-promo.jpg
     .sy-hero-sub { color: rgba(255, 255, 255, 0.7) !important; font-size: 17px; line-height: 1.65; max-width: 540px; margin-bottom: 28px; }
     .sy-hero-art { display: block; width: 100%; height: auto; }
 
-    .sy-stats { margin-top: 72px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .sy-stat { padding: 28px 12px; text-align: center; }
-    .sy-stat + .sy-stat { border-left: 1px solid rgba(255, 255, 255, 0.08); }
-    .sy-stat strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: #fff; }
-    .sy-stat span { display: block; margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.55); }
 
     /* ---------- Bands ---------- */
     .sy-band { padding: 96px 0; }
@@ -84,13 +79,20 @@ image: /assets/images/sysmantic-promo.jpg
     .sy-panel { padding: 40px 0 0; }
     .sy-panel[hidden] { display: none; }
     .sy-panel h3 { font-size: 26px; line-height: 1.25; margin-bottom: 12px; }
+    .sy-panel h4 { font-size: 21px; line-height: 1.3; margin-bottom: 10px; }
+    .sy-panel-head { max-width: 760px; margin: 0 auto 6px; text-align: center; }
+    .sy-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 30px; }
+    .sy-pills button { display: inline-flex; align-items: center; gap: 2px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(16, 26, 46, 0.14); background: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: #5a6677; cursor: pointer; }
+    .sy-pills button:hover { color: #101a2e; border-color: rgba(16, 26, 46, 0.28); }
+    .sy-pills button[aria-selected="true"] { color: #fff; background: #0f766e; border-color: #0f766e; }
+    .sy-pills button:focus { outline: none; }
+    .sy-pills button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+    .sy-section[hidden] { display: none; }
     .sy-panel .sy-summary { color: #5a6677; font-size: 16px; line-height: 1.65; margin-bottom: 22px; }
     .sy-list { list-style: none; padding: 0; margin: 0; }
     .sy-list li { position: relative; padding: 8px 0 8px 26px; font-size: 15.5px; color: #2b3443; border-top: 1px solid rgba(16, 26, 46, 0.07); }
     .sy-list li:first-child { border-top: 0; }
     .sy-list li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 6px; height: 11px; border: solid #0f766e; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-    .sy-tag { display: inline-block; margin-left: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0f766e; border: 1px solid rgba(15, 118, 110, 0.35); border-radius: 3px; padding: 0 6px; vertical-align: 1px; }
-    .sy-tag[hidden] { display: none; }
 
     .sy-code { border-radius: 8px; overflow: hidden; background: #0e1726; border: 1px solid rgba(16, 26, 46, 0.2); }
     .sy-code-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
@@ -114,6 +116,9 @@ image: /assets/images/sysmantic-promo.jpg
     .sy-showcase-stats { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 26px 0 32px; }
     .sy-showcase-stats strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1; color: #101a2e; }
     .sy-showcase-stats span { font-size: 14px; color: #64748b; }
+    .sy-showcase-stats + .sy-showcase-speed { margin-top: -10px; }
+    .sy-showcase-speed > p { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; }
+    .sy-showcase-speed .sy-showcase-stats { margin-top: 0; }
 
     /* Editions */
     .sy-editions { overflow-x: auto; border: 1px solid rgba(16, 26, 46, 0.12); border-radius: 8px; background: #fff; }
@@ -137,11 +142,8 @@ image: /assets/images/sysmantic-promo.jpg
     .sy-cta h2 { color: #fff; font-size: 34px; margin-bottom: 12px; }
     .sy-cta p { color: rgba(255, 255, 255, 0.7); font-size: 17px; margin-bottom: 28px; }
 
-    @media (max-width: 991px) {
-        .sy-stat:nth-child(3) { border-left: 0; }
-    }
     @media (max-width: 767px) {
-        .sy-hero.bg-blue { padding-top: 140px; }
+        .sy-hero.bg-blue { padding-top: 140px; padding-bottom: 64px; }
         .sy-hero h1 { font-size: 42px; }
         .sy-hero-logo { width: 50px; height: 50px; }
         .sy-hero-tagline { font-size: 22px; }
@@ -150,7 +152,6 @@ image: /assets/images/sysmantic-promo.jpg
         .sy-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
         .sy-tabs button { white-space: nowrap; padding: 10px 12px; }
         .sy-editions th, .sy-editions td { padding: 10px 12px; font-size: 14px; }
-        .sy-stat:nth-child(odd) { border-left: 0; }
     }
 </style>
 
@@ -158,7 +159,7 @@ image: /assets/images/sysmantic-promo.jpg
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6 mb-5 mb-lg-0">
-                <span class="sy-label"><b>Free</b> To use, at work too</span>
+                <span class="sy-label"><b>Free</b> Community Edition</span>
                 <div class="sy-hero-title-row">
                     <img src="{{ '/assets/images/sysmantic-icon.svg' | relative_url }}" alt="" class="sy-hero-logo">
                     <h1>{{ page.title }}</h1>
@@ -239,12 +240,6 @@ image: /assets/images/sysmantic-promo.jpg
                 </svg>
             </div>
         </div>
-
-        <div class="row sy-stats">
-            <div class="col-6 col-lg-3 sy-stat"><strong>121 ms</strong><span>To load and check Apollo 11</span></div>
-            <div class="col-6 col-lg-3 sy-stat"><strong>27 ms</strong><span>To recheck it after an edit</span></div>
-            <div class="col-6 col-lg-3 sy-stat"><strong>5 ms</strong><span>To answer a SPARQL query</span></div>
-            <div class="col-6 col-lg-3 sy-stat"><strong>Free</strong><span>Community Edition</span></div>
         </div>
     </div>
 </section>
@@ -253,8 +248,8 @@ image: /assets/images/sysmantic-promo.jpg
     <div class="container">
         <div class="sy-head">
             <span class="eyebrow">Features</span>
-            <h2>One Semantic Engine that Works Everywhere</h2>
-            <p class="text-muted">Your editor, notebooks, agents, terminal and pipelines all see the same live model, unsaved edits included.</p>
+            <h2>A Complete MBSE Toolset for SysML v2</h2>
+            <p class="text-muted">Model, analyze, collaborate and automate, in one tool.</p>
         </div>
 
         <div class="sy-tabs" role="tablist" aria-label="Sysmantic features">
@@ -265,25 +260,24 @@ image: /assets/images/sysmantic-promo.jpg
 
         {%- for g in sy.groups %}
         <div class="sy-panel" role="tabpanel" id="sy-panel-{{ g.id }}" aria-labelledby="sy-tab-{{ g.id }}"{% unless forloop.first %} hidden{% endunless %}>
-            <div class="row">
-                <div class="{% if g.snippet %}col-lg-6 mb-4 mb-lg-0{% else %}col-lg-8 offset-lg-2{% endif %}">
-                    <h3>{{ g.title }}</h3>
-                    <p class="sy-summary">{{ g.summary }}</p>
-                    <ul class="sy-list">
-                        {%- for f in g.features %}
-                        <li>{{ f.text }}{% if f.since %}<span class="sy-tag" data-since="{{ f.since }}"{% if f.since != sy.release.version %} hidden{% endif %}>New</span>{% endif %}</li>
-                        {%- endfor %}
-                    </ul>
-                </div>
-                {%- if g.snippet %}
-                <div class="col-lg-6">
-                    <div class="sy-code">
-                        <div class="sy-code-bar"><span></span><span></span><span></span><em>{{ g.snippet_label }}</em></div>
-<pre data-lang="{{ g.snippet_label | split: '.' | last }}">{{ g.snippet | strip | escape }}</pre>
-                    </div>
-                </div>
-                {%- endif %}
+            {%- if g.sections %}
+            <div class="sy-panel-head">
+                <h3>{{ g.title }}</h3>
+                <p class="sy-summary">{{ g.summary }}</p>
             </div>
+            <div class="sy-pills" role="tablist" aria-label="{{ g.name }}">
+                {%- for s in g.sections %}
+                <button type="button" role="tab" id="sy-sub-{{ s.id }}" aria-controls="sy-sec-{{ s.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ s.name }}</button>
+                {%- endfor %}
+            </div>
+            {%- for s in g.sections %}
+            <div class="sy-section" role="tabpanel" id="sy-sec-{{ s.id }}" aria-labelledby="sy-sub-{{ s.id }}"{% unless forloop.first %} hidden{% endunless %}>
+                {% include sy-features.html item=s heading="h4" %}
+            </div>
+            {%- endfor %}
+            {%- else %}
+            {% include sy-features.html item=g heading="h3" %}
+            {%- endif %}
         </div>
         {%- endfor %}
 
@@ -312,6 +306,14 @@ image: /assets/images/sysmantic-promo.jpg
                     <div><strong>294</strong><span>requirements traced</span></div>
                     <div><strong>10</strong><span>dashboard pages</span></div>
                 </div>
+                <div class="sy-showcase-speed">
+                    <p>Sysmantic on this model, on an Apple M4</p>
+                    <div class="sy-showcase-stats">
+                        <div><strong>129 ms</strong><span>to load and check</span></div>
+                        <div><strong>31 ms</strong><span>to recheck an edit</span></div>
+                        <div><strong>5 ms</strong><span>per SPARQL query</span></div>
+                    </div>
+                </div>
                 <a href="https://www.modelware.io/apollo-11-sysml-v2/index.html" target="_blank" rel="noopener" class="btn btn-primary">Explore the Apollo 11 Dashboard</a>
             </div>
         </div>
@@ -323,7 +325,7 @@ image: /assets/images/sysmantic-promo.jpg
         <div class="sy-head">
             <span class="eyebrow">Editions</span>
             <h2>Community and Professional</h2>
-            <p class="text-muted">The Community Edition is free, at work too. Sysmantic Professional adds what teams and organizations need. The table shows what each includes.</p>
+            <p class="text-muted">The Community Edition is free. The Professional Edition adds what teams and organizations need.<br>Both run on macOS (ARM, Intel), Linux (x86-64, ARM) and Windows (x86-64).</p>
         </div>
         <div class="row justify-content-center">
             <div class="col-xl-10">
@@ -359,7 +361,7 @@ image: /assets/images/sysmantic-promo.jpg
                         </tfoot>
                     </table>
                 </div>
-                <p class="sy-editions-note">Both editions run on macOS (ARM, Intel), Linux (x86-64, ARM) and Windows (x86-64). Reselling Sysmantic or building it into a product or service requires a license. <a href="/contact?topic=sysmantic">Ask a question</a>.</p>
+                <p class="sy-editions-note">Reselling Sysmantic or building it into a product or service requires a license.</p>
             </div>
         </div>
     </div>
@@ -369,7 +371,7 @@ image: /assets/images/sysmantic-promo.jpg
     <div class="container">
         <div class="sy-cta">
             <h2>Bring Insight to Your SysML v2 Models</h2>
-            <p>Get the Community Edition running in your editor, notebooks, pipelines and AI agents.</p>
+            <p>Get Sysmantic running in your editor, notebooks, pipelines and AI agents.</p>
             <a href="{{ install_url }}" target="_blank" rel="noopener" class="btn btn-primary mr-2 mb-2">Get Sysmantic</a>
             <a href="{{ docs_url }}" target="_blank" rel="noopener" class="btn btn-outline-light mb-2">Read the Manual</a>
         </div>
@@ -377,8 +379,7 @@ image: /assets/images/sysmantic-promo.jpg
 </section>
 
 <script>
-/* Show the latest release from GitHub, and mark as New the features it added (their `since`);
-   the version in _data/sysmantic.yml stays if the request fails. */
+/* Show the latest release from GitHub; the version in _data/sysmantic.yml stays if the request fails. */
 (function () {
     var link = document.getElementById('sy-release');
     if (!link || !window.fetch) return;
@@ -388,11 +389,6 @@ image: /assets/images/sysmantic-promo.jpg
             if (!rel || !rel.tag_name) return;
             link.querySelector('span').textContent = rel.tag_name.charAt(0) === 'v' ? rel.tag_name : 'v' + rel.tag_name;
             if (rel.html_url) link.href = rel.html_url;
-            // "New" marks what the latest release added
-            var latest = rel.tag_name.replace(/^v/, '');
-            Array.prototype.forEach.call(document.querySelectorAll('.sy-tag[data-since]'), function (tag) {
-                tag.hidden = tag.getAttribute('data-since') !== latest;
-            });
         })
         .catch(function () {});
 })();
@@ -492,7 +488,40 @@ image: /assets/images/sysmantic-promo.jpg
             select(tabs[(n + tabs.length) % tabs.length], true);
         });
     });
-    var start = document.getElementById('sy-tab-' + location.hash.slice(1));
+    // Pills inside a tab: the same behaviour, within their own list.
+    Array.prototype.forEach.call(document.querySelectorAll('.sy-pills'), function (list) {
+        var pills = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+        function pick(pill, focus) {
+            pills.forEach(function (p) {
+                var on = p === pill;
+                p.setAttribute('aria-selected', on ? 'true' : 'false');
+                p.tabIndex = on ? 0 : -1;
+                document.getElementById(p.getAttribute('aria-controls')).hidden = !on;
+            });
+            if (focus) pill.focus();
+        }
+        pills.forEach(function (pill, i) {
+            pill._pick = pick;
+            pill.addEventListener('click', function () {
+                pick(pill, false);
+                if (history.replaceState) history.replaceState(null, '', '#' + pill.id.replace('sy-sub-', ''));
+            });
+            pill.addEventListener('keydown', function (e) {
+                var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+                if (n === null) return;
+                e.preventDefault();
+                pick(pills[(n + pills.length) % pills.length], true);
+            });
+        });
+    });
+    // A link to a tab (#collaborate) or to a section in one (#merge, or an old tab's name).
+    var name = location.hash.slice(1);
+    var start = document.getElementById('sy-tab-' + name);
+    var pill = document.getElementById('sy-sub-' + name);
+    if (pill) {
+        start = document.getElementById(pill.closest('.sy-panel').getAttribute('aria-labelledby'));
+        pill._pick(pill, false);
+    }
     if (start) select(start, false);
 })();
 </script>

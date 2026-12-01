@@ -1,178 +1,198 @@
 # What the /sysmantic page says about the product. Edit this file, not the page, as Sysmantic evolves.
 #
-# release: the page asks GitHub for the latest release as it loads, shows its version under the
-#   features, and badges as "New" the features whose `since` equals it. So give a new feature
-#   `since: "<the release that adds it>"`; older badges go away on their own. The version here is
-#   only the fallback, used if GitHub cannot be reached.
+# release: the page asks GitHub for the latest release as it loads and shows its version under
+#   the features. The version here is only the fallback, used if GitHub cannot be reached.
 # editions: the rows of the editions table: a `section` heading, or a `feature` with its two
 #   cells (Community, Professional): true (included), false (not included) or a short text.
-# groups: one tab each in the features section. Keep a tab's features to about six;
-#   a snippet is optional (shown beside the list, as typed by a user).
+# groups: one tab each in the features section: a fixed set, by what an engineer does (add a
+#   feature to the tab it belongs to, not a new tab). A tab has features (about six) and an
+#   optional snippet (shown beside the list, as typed by a user), or `sections`: pills inside the
+#   tab, each with its own id, name, title, summary, features and snippet.
 
 release:
-  version: "0.4.0"
+  version: "0.5.0"
   date: 2026-11-30
   notes: https://github.com/modelware/sysmantic/releases/latest
 
 groups:
-  - id: editor
-    name: Editor
+  - id: model
+    name: Model
     icon: ti-pencil-alt
-    title: The whole model, checked as you type
-    summary: "Every file checked against the SysML v2 and KerML rules, with values and requirement verdicts shown where they are written. The standard libraries are built in."
-    features:
-      - text: "Syntax, names, the specification's rules, and failing constraints, across every file"
-      - text: "Attribute values, roll-ups and units computed, with dimensions checked"
-      - text: "Each requirement satisfied, violated or undetermined, and why"
-      - text: "A Model Explorer of every element, nested as declared and filtered by name or kind"
-        since: "0.3.0"
-      - text: "The model as a graph of elements and relationships, to explore and save"
-      - text: "Go to definition, find references, completion, rename, formatting and inlay hints"
-    snippet_label: vehicle.sysml
-    snippet: |
-      part car : Vehicle {
-          part chassis { attribute mass = 950 [kg]; }
-          part engine  { attribute mass = 180 [kg]; }
-      }
-      // car.mass = 1130 kg
-      // requirement carMass: satisfied
+    title: Model in SysML v2
+    summary: "An editor that checks, computes and draws your model."
+    sections:
+      - id: editor
+        name: Editor
+        title: The whole model, checked as you type
+        summary: "Every file checked against SysML v2 and KerML. Standard libraries built in."
+        features:
+          - text: "Syntax, names, rules and constraints, across files"
+          - text: "Values, roll-ups and units, computed and checked"
+          - text: "Requirement verdicts, with the reason"
+          - text: "A Model Explorer, filtered by name or kind"
+          - text: "The model as a graph, to explore"
+          - text: "Go to definition, references, rename and completion"
+        snippet_label: vehicle.sysml
+        snippet: |
+          part car : Vehicle {
+              part chassis { attribute mass = 950 [kg]; }
+              part engine  { attribute mass = 180 [kg]; }
+          }
+          // car.mass = 1130 kg
+          // requirement carMass: satisfied
+      - id: views
+        name: Standard Views
+        title: SysML's standard views
+        summary: "Drawn from the model, kept current, laid out for you."
+        features:
+          - text: "General, Interconnection, Action Flow and State Transition"
+          - text: "Sequence views"
+          - text: "Grid views: tables and matrices"
+          - text: "Geometry views in 3D"
+          - text: "Views declared in the model"
+          - text: "Export as SVG, PNG or CSV"
+        snippet_label: views.sysml
+        snippet: |
+          view propulsion : StandardViewDefinitions::InterconnectionView {
+              expose Rocket::stage1::*;
+          }
+          view safety {
+              expose Spacecraft::*[@Safety];
+          }
 
-  - id: queries
-    name: Queries
-    icon: ti-search
-    title: Ask the model anything, in SPARQL
-    summary: "The model is a knowledge graph, so any engineering question is one query, answered in milliseconds, with computed values and verdicts in the answers."
-    features:
-      - text: "A query panel in VS Code, with answers as tables, charts and values"
-      - text: "Completion of the model's classes and properties"
-      - text: "Functions that compute values and requirement verdicts inside a query"
-      - text: "Queries that understand SysML: ask for parts, get every kind of part"
-      - text: "Saved queries, versioned with the model, and sessions to reopen"
-    snippet_label: queries/trace.rq
-    snippet: |
-      SELECT ?requirement ?satisfiedBy ?verdict
-      WHERE {
-        ?s a sysml:Satisfy ;
-           sysml:satisfiedRequirement ?r ;
-           sysml:satisfyingFeature ?f .
-        BIND(eval:name(?r)    AS ?requirement)
-        BIND(eval:name(?f)    AS ?satisfiedBy)
-        BIND(eval:verdict(?r) AS ?verdict)
-      }
-
-  - id: views
-    name: Standard Views
-    icon: ti-layout-grid2
-    title: SysML's standard views, drawn from the model
-    summary: "Diagrams and tables that follow the model as you edit it, laid out automatically, and styled with your own CSS."
-    features:
-      - text: "General, Interconnection, Action Flow and State Transition views"
-        since: "0.3.0"
-      - text: "Sequence views of events, messages and timelines"
-        since: "0.3.0"
-      - text: "Grid views: tables per kind of element, and relationship matrices"
-        since: "0.3.0"
-      - text: "Geometry views: parts in 3D, sized and placed by the model"
-        since: "0.3.0"
-      - text: "Views declared in the model open as they declare"
-        since: "0.3.0"
-      - text: "Export as SVG, PNG or CSV"
-    snippet_label: views.sysml
-    snippet: |
-      view propulsion : StandardViewDefinitions::InterconnectionView {
-          expose Rocket::stage1::*;
-      }
-      view safety {
-          expose Spacecraft::*[@Safety];
-      }
-
-  - id: notebooks
-    name: Notebooks
+  - id: analyze
+    name: Analyze
     icon: ti-bar-chart
-    title: Analysis in Python and notebooks
-    summary: "Write SysML in notebook cells, query it, compute with it, and let the model decide its requirements, in Jupyter and VS Code notebooks or in scripts."
-    features:
-      - text: "SysML in cells, part of the folder's model while the notebook runs"
-        since: "0.3.0"
-      - text: "Query answers as tables, values and verdicts in Python"
-        since: "0.3.0"
-      - text: "The standard views drawn in the notebook"
-        since: "0.3.0"
-      - text: "Candidate designs written into the model and checked against its requirements"
-        since: "0.3.0"
-    snippet_label: analysis.ipynb
-    snippet: |
-      import sysmantic
+    title: Ask the model, compute with it
+    summary: "Queries, Python and notebooks, with values and verdicts computed."
+    sections:
+      - id: queries
+        name: Queries
+        title: Ask anything, in SPARQL
+        summary: "The model is a knowledge graph. Any question is one query."
+        features:
+          - text: "A query panel with tables and charts"
+          - text: "Completion of classes and properties"
+          - text: "Values and verdicts inside queries"
+          - text: "SysML-aware: ask for parts, get every kind"
+          - text: "Saved queries, versioned with the model"
+        snippet_label: queries/trace.rq
+        snippet: |
+          SELECT ?requirement ?satisfiedBy ?verdict
+          WHERE {
+            ?s a sysml:Satisfy ;
+               sysml:satisfiedRequirement ?r ;
+               sysml:satisfyingFeature ?f .
+            BIND(eval:name(?r)    AS ?requirement)
+            BIND(eval:name(?f)    AS ?satisfiedBy)
+            BIND(eval:verdict(?r) AS ?verdict)
+          }
+      - id: notebooks
+        name: Notebooks
+        title: Python and notebooks
+        summary: "Write, query and verify SysML in Jupyter, VS Code notebooks or scripts."
+        features:
+          - text: "SysML in cells, part of the model"
+          - text: "Answers as Python tables and values"
+          - text: "Standard views in the notebook"
+          - text: "Designs checked against requirements"
+        snippet_label: analysis.ipynb
+        snippet: |
+          import sysmantic
 
-      %sysml Vehicle::mass
-      %viz Mission --view=state
+          %sysml Vehicle::mass
+          %viz Mission --view=state
 
-      sysmantic.verify("MassLimit")
+          sysmantic.verify("MassLimit")
 
-  - id: review
-    name: Review
+  - id: collaborate
+    name: Collaborate
     icon: ti-exchange-vertical
-    title: What a change does to the model, not just to its text
-    summary: "Compare two versions of the model as engineering changes, and review pull and merge requests with the views, problems and verdicts each change touches. Free for public repositories: add the workflow on the right, and every pull request gets a semantic review."
-    features:
-      - text: "Changes as a tree of the model: elements added, removed, renamed, moved or changed"
-        since: "0.4.0"
-      - text: "Each change marked in the views that show it, and in its text in both versions"
-        since: "0.4.0"
-      - text: "The problems a change introduces or fixes, and the requirement verdicts it changes"
-        since: "0.4.0"
-      - text: "Compare uncommitted work, branches, tags, commits, merges, files or folders"
-        since: "0.4.0"
-      - text: "Review GitHub pull requests and GitLab merge requests in VS Code or a browser, and publish your comments as one review"
-        since: "0.4.0"
-      - text: "The review page is Sysmantic in the browser: one file, nothing to install, the model stays on the reviewer's machine"
-        since: "0.4.0"
-      - text: "The same comparisons from the command line, and every pull request reviewed in CI by the Sysmantic Review action"
-        since: "0.4.0"
-    snippet_label: .github/workflows/semantic-review.yml
-    snippet: |
-      name: Semantic Review
-      on: pull_request
-      jobs:
-        review:
-          runs-on: ubuntu-latest
-          permissions: { contents: read, pull-requests: write }
-          steps:
-            - uses: actions/checkout@v4
-              with: { fetch-depth: 0 }
-            - uses: modelware/sysmantic-review@v1
+    title: Work on one model as a team
+    summary: "See changes, review pull requests and merge branches, as a model."
+    sections:
+      - id: diff
+        name: Diff
+        title: What changed in the model
+        summary: "Compare any two versions as engineering changes."
+        features:
+          - text: "Changes as a tree: added, removed, renamed, moved, changed"
+          - text: "Each change marked in its views"
+          - text: "Problems added or fixed, verdicts changed"
+          - text: "Uncommitted work, branches, tags, files or folders"
+          - text: "The same from the command line and CI"
+        snippet_label: terminal
+        snippet: |
+          sysmantic diff main
+          sysmantic diff v1.2 v1.3 --json
+      - id: review
+        name: Review
+        title: Review pull requests in the model
+        summary: "Free for public repositories. Add the workflow and every pull request gets a semantic review."
+        features:
+          - text: "GitHub and GitLab, in VS Code or a browser"
+          - text: "Comments published as one review"
+          - text: "A review page with nothing to install"
+          - text: "Automatic review in CI"
+        snippet_label: .github/workflows/semantic-review.yml
+        snippet: |
+          name: Semantic Review
+          on: pull_request
+          jobs:
+            review:
+              runs-on: ubuntu-latest
+              permissions: { contents: read, pull-requests: write }
+              steps:
+                - uses: actions/checkout@v4
+                  with: { fetch-depth: 0 }
+                - uses: modelware/sysmantic-review@v1
+      - id: merge
+        name: Merge
+        title: Merge as a model, not as text
+        summary: "Element by element, with the result checked. Only real decisions are left to you."
+        features:
+          - text: "A rename and a new value, both kept"
+          - text: "Every merge checked as a model"
+          - text: "References follow renames across files"
+          - text: "The Merge page: preview, decide, merge in one click"
+          - text: "Merge rules: stricter bounds, element owners"
+          - text: "In git, the command line and for agents"
+        snippet_label: sysmantic.toml
+        snippet: |
+          [merge]
+          stricter-bounds = true
+          owners = [
+            { elements = "Propulsion::**", branch = "propulsion/*" },
+          ]
 
   - id: agents
     name: AI Agents
     icon: ti-bolt
-    title: Agents that work on the live model
-    summary: "An MCP server gives AI agents the same model you see, unsaved edits included, so they can check their own work."
+    title: Agents on the live model
+    summary: "An MCP server gives agents the model you see, so they check their own work."
     features:
-      - text: "Tools to read, compute, query and change the model"
-      - text: "Every change answered by its diff and the problems it added or removed"
-      - text: "Agents open the standard views for you, and read what they show"
-      - text: "Agents explain a change, read and show it in the views, and preview edits before making them"
-        since: "0.4.0"
-      - text: "Agents draft review comments on a pull request, for you to edit and publish"
-        since: "0.4.0"
-        since: "0.3.0"
-      - text: "Queries an agent saves appear in your panel, one click to run"
+      - text: "Read, compute, query and change the model"
+      - text: "Each change answered by its diff and problems"
+      - text: "Open and read the standard views"
+      - text: "Explain changes and preview edits"
+      - text: "Draft review comments for you"
+      - text: "Saved queries appear in your panel"
     snippet_label: terminal
     snippet: |
       claude mcp add sysmantic -- \
         sysmantic mcp --workspace ./my-model
 
   - id: automation
-    name: CLI and CI
+    name: Automate
     icon: ti-angle-double-right
-    title: The same model in the terminal, CI and your programs
-    summary: "The editor, agents, the command line, CI and your own programs share one server per model, answering in milliseconds."
+    title: The terminal, CI and your programs
+    summary: "One server per model, answering in milliseconds."
     features:
-      - text: "Check, evaluate and query from the command line"
-      - text: "Fail a build on model errors or violated requirements"
-      - text: "An HTTP API for your own programs and dashboards"
+      - text: "Check, evaluate and query from the terminal"
+      - text: "Fail builds on errors or violated requirements"
+      - text: "An HTTP API for your programs"
       - text: "No configuration: the folder is the model"
-      - text: "Convert to and from RDF to join your digital thread"
+      - text: "RDF in and out for your digital thread"
     snippet_label: terminal
     snippet: |
       sysmantic check
@@ -186,11 +206,11 @@ editions:
     cells: [true, true]
   - feature: "Notebooks, command line, CI and AI agents"
     cells: [true, true]
-  - feature: "Semantic diff of any two versions"
+  - feature: "Semantic diff and merge of any two versions"
     cells: [true, true]
-  - feature: "Pull request review, public repositories"
-    cells: [true, true]
-  - feature: "Pull request review, private repositories and enterprise servers"
-    cells: [false, true]
+  - feature: "Semantic pull request review"
+    cells: ["Public repositories", true]
+  - feature: "Semantic merge UI"
+    cells: ["Public repositories", true]
   - feature: "Support"
-    cells: ["GitHub issues", "GitHub issues, enterprise packages"]
+    cells: ["GitHub issues", "Enterprise packages"]

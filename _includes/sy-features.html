@@ -1,0 +1,21 @@
+{%- comment -%} One feature list with its optional snippet (a /sysmantic tab, or a section of one): include.item, include.heading (h3 or h4). {%- endcomment -%}
+{%- assign item = include.item -%}
+<div class="row">
+    <div class="{% if item.snippet %}col-lg-6 mb-4 mb-lg-0{% else %}col-lg-8 offset-lg-2{% endif %}">
+        <{{ include.heading }}>{{ item.title }}</{{ include.heading }}>
+        <p class="sy-summary">{{ item.summary }}</p>
+        <ul class="sy-list">
+            {%- for f in item.features %}
+            <li>{{ f.text }}</li>
+            {%- endfor %}
+        </ul>
+    </div>
+    {%- if item.snippet %}
+    <div class="col-lg-6">
+        <div class="sy-code">
+            <div class="sy-code-bar"><span></span><span></span><span></span><em>{{ item.snippet_label }}</em></div>
+<pre data-lang="{{ item.snippet_label | split: '.' | last }}">{{ item.snippet | strip | escape }}</pre>
+        </div>
+    </div>
+    {%- endif %}
+</div>

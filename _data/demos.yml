@@ -3,6 +3,12 @@
 #   product: optional label shown on the card (e.g. "OML Code", "Sysmantic")
 #   playlist: optional playlist id, so YouTube plays the rest of that playlist next
 videos:
+  - id: OkNcCx50PAo
+    title: "Semantically merging a SysML v2 model"
+    summary: "Two teams change Airbus's Apollo 11 model on separate branches. Sysmantic merges their work element by element, checks the merged model, and shows each remaining decision side by side in the Merge page."
+    product: Sysmantic
+    playlist: PLQJ8YL_T4GC4
+
   - id: Il2t4UN9c44
     title: "Reviewing a SysML v2 repo's pull request"
     summary: "A real change to Airbus's Apollo 11 model, reviewed by what it does to the model: each change in its views, the requirement verdicts it changes, and comments published to the pull request from CI."
