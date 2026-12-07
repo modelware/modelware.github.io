@@ -27,8 +27,6 @@ main:
   - name: Learn
     url: "#"
     submenu:
-      - name: Neurosymbolic Systems Engineering
-        url: /neurosymbolic-systems-engineering
       - name: The Axiom
         url: /axiom/
       - name: Academy
