@@ -54,18 +54,9 @@ groups:
           - text: "Geometry views in 3D"
           - text: "Views declared in the model"
           - text: "Export as SVG, PNG or CSV"
-        snippet_label: views.sysml
         image: /assets/images/sysmantic-views.jpg
         image_label: "VS Code"
         image_alt: "The State Transition View of the Apollo 11 mission phases, from launch to recovery"
-        snippet: |
-          view propulsion : StandardViewDefinitions::InterconnectionView {
-              expose Rocket::stage1::*;
-          }
-          view safety {
-              expose Spacecraft::*[@Safety];
-          }
-
   - id: analyze
     name: Analyze
     icon: ti-bar-chart
@@ -105,18 +96,9 @@ groups:
           - text: "Answers as Python tables and values"
           - text: "Standard views in the notebook"
           - text: "Designs checked against requirements"
-        snippet_label: analysis.ipynb
         image: /assets/images/sysmantic-notebooks.jpg
         image_label: "VS Code"
         image_alt: "A Jupyter notebook in VS Code with a chart of the propellant each Apollo stage needs against the propellant it loads"
-        snippet: |
-          import sysmantic
-
-          %sysml Vehicle::mass
-          %viz Mission --view=state
-
-          sysmantic.verify("MassLimit")
-
   - id: collaborate
     name: Collaborate
     icon: ti-exchange-vertical
@@ -149,21 +131,9 @@ groups:
           - text: "Comments published as one review"
           - text: "A review page with nothing to install"
           - text: "Automatic review in CI"
-        snippet_label: .github/workflows/semantic-review.yml
         image: /assets/images/sysmantic-review.jpg
         image_label: "Browser"
         image_alt: "The semantic review page of a pull request: its changes element by element, an Interconnection View of an added part, and a reviewer comment"
-        snippet: |
-          name: Semantic Review
-          on: pull_request
-          jobs:
-            review:
-              runs-on: ubuntu-latest
-              permissions: { contents: read, pull-requests: write }
-              steps:
-                - uses: actions/checkout@v4
-                  with: { fetch-depth: 0 }
-                - uses: modelware/sysmantic-review@v1
       - id: merge
         name: Merge
         title: Merge as a model, not as text
@@ -175,17 +145,9 @@ groups:
           - text: "The Merge page: preview, decide, merge in one click"
           - text: "Merge rules: stricter bounds, element owners"
           - text: "In git, the command line and for agents"
-        snippet_label: sysmantic.toml
         image: /assets/images/sysmantic-merge.jpg
         image_label: "VS Code"
         image_alt: "The Merge page: two decisions, one reference fixed, and a conflict on a power value shown from the common ancestor, both sides and the merged result"
-        snippet: |
-          [merge]
-          stricter-bounds = true
-          owners = [
-            { elements = "Propulsion::**", branch = "propulsion/*" },
-          ]
-
       - id: site
         name: Site
         title: The model as a site, for everyone
@@ -197,14 +159,9 @@ groups:
           - text: "Your method's pages and notebooks, with live queries"
           - text: "Search, light and dark, PDF and Markdown downloads"
           - text: "Published to GitHub Pages or any web server"
-        snippet_label: terminal
         image: /assets/images/sysmantic-site.jpg
         image_label: "Browser"
         image_alt: "The published Apollo 11 model site: the Requirement traceability pattern, with how many requirements are satisfied and verified"
-        snippet: |
-          sysmantic site                    # open it, live
-          sysmantic site --output _site     # publish it
-
   - id: agents
     name: AI Agents
     icon: ti-bolt
