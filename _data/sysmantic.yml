@@ -109,7 +109,7 @@ groups:
     name: Collaborate
     icon: ti-exchange-vertical
     title: Work on one model as a team
-    summary: "See changes, review pull requests and merge branches, as a model."
+    summary: "See changes, review pull requests, merge branches and share the model as a site."
     sections:
       - id: diff
         name: Diff
@@ -165,6 +165,22 @@ groups:
             { elements = "Propulsion::**", branch = "propulsion/*" },
           ]
 
+      - id: site
+        name: Site
+        title: The model as a site, for everyone
+        summary: "Browse the model in the browser, live, or publish it. Nothing for readers to install."
+        features:
+          - text: "By namespace, by kind and by pattern"
+          - text: "Traceability coverage, and what is missing"
+          - text: "A page per element, with its diagrams"
+          - text: "Your method's pages and notebooks, with live queries"
+          - text: "Search, light and dark, PDF and Markdown downloads"
+          - text: "Published to GitHub Pages or any web server"
+        snippet_label: terminal
+        snippet: |
+          sysmantic site                    # open it, live
+          sysmantic site --output _site     # publish it
+
   - id: agents
     name: AI Agents
     icon: ti-bolt
@@ -206,6 +222,8 @@ editions:
     cells: [true, true]
   - feature: "Notebooks, command line, CI and AI agents"
     cells: [true, true]
+  - feature: "The model site, live and published"
+    cells: ["Public repositories", true]
   - feature: "Semantic diff and merge of any two versions"
     cells: [true, true]
   - feature: "Semantic pull request review"
