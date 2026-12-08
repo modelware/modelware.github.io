@@ -5,9 +5,10 @@
 # editions: the rows of the editions table: a `section` heading, or a `feature` with its two
 #   cells (Community, Professional): true (included), false (not included) or a short text.
 # groups: one tab each in the features section: a fixed set, by what an engineer does (add a
-#   feature to the tab it belongs to, not a new tab). A tab has features (about six) and an
-#   optional snippet (shown beside the list, as typed by a user), or `sections`: pills inside the
-#   tab, each with its own id, name, title, summary, features and snippet.
+#   feature to the tab it belongs to, not a new tab). A tab has features (about six) and one
+#   screenshot beside the list (image, image_label, image_alt: a real screen on the Apollo 11
+#   model), or `sections`: pills inside the tab, each with its own id, name, title, summary,
+#   features and screenshot. (A `snippet` and `snippet_label` still render, below the image.)
 
 release:
   version: "0.6.0"
@@ -32,17 +33,9 @@ groups:
           - text: "A Model Explorer, filtered by name or kind"
           - text: "The model as a graph, to explore"
           - text: "Go to definition, references, rename and completion"
-        snippet_label: vehicle.sysml
         image: /assets/images/sysmantic-editor.jpg
         image_label: "VS Code"
         image_alt: "The SysML editor on the Apollo 11 model: the Model Explorer, and a hover that shows the evaluated power margin of a constraint that does not hold"
-        snippet: |
-          part car : Vehicle {
-              part chassis { attribute mass = 950 [kg]; }
-              part engine  { attribute mass = 180 [kg]; }
-          }
-          // car.mass = 1130 kg
-          // requirement carMass: satisfied
       - id: views
         name: Standard Views
         title: SysML's standard views
@@ -73,20 +66,9 @@ groups:
           - text: "Values and verdicts inside queries"
           - text: "SysML-aware: ask for parts, get every kind"
           - text: "Saved queries, versioned with the model"
-        snippet_label: queries/trace.rq
         image: /assets/images/sysmantic-queries.jpg
         image_label: "VS Code"
         image_alt: "The query panel: a SPARQL query of power generated and power load per module, with the margins computed"
-        snippet: |
-          SELECT ?requirement ?satisfiedBy ?verdict
-          WHERE {
-            ?s a sysml:Satisfy ;
-               sysml:satisfiedRequirement ?r ;
-               sysml:satisfyingFeature ?f .
-            BIND(eval:name(?r)    AS ?requirement)
-            BIND(eval:name(?f)    AS ?satisfiedBy)
-            BIND(eval:verdict(?r) AS ?verdict)
-          }
       - id: notebooks
         name: Notebooks
         title: Python and notebooks
@@ -115,13 +97,9 @@ groups:
           - text: "Problems added or fixed, verdicts changed"
           - text: "Uncommitted work, branches, tags, files or folders"
           - text: "The same from the command line and CI"
-        snippet_label: terminal
         image: /assets/images/sysmantic-diff.jpg
         image_label: "VS Code"
         image_alt: "Semantic changes beside the editor: a changed multiplicity, a renamed part definition and the references and documentation that follow it"
-        snippet: |
-          sysmantic diff main
-          sysmantic diff v1.2 v1.3 --json
       - id: review
         name: Review
         title: Review pull requests in the model
@@ -174,14 +152,9 @@ groups:
       - text: "Explain changes and preview edits"
       - text: "Draft review comments for you"
       - text: "Saved queries appear in your panel"
-    snippet_label: terminal
     image: /assets/images/sysmantic-agents.jpg
     image_label: "Claude Code · sysmantic mcp"
     image_alt: "An agent changed the service module power load in the model and reported the power deficit it causes, with a table of the margins before and after"
-    snippet: |
-      claude mcp add sysmantic -- \
-        sysmantic mcp --workspace ./my-model
-
   - id: automation
     name: Automate
     icon: ti-angle-double-right
@@ -193,15 +166,9 @@ groups:
       - text: "An HTTP API for your programs"
       - text: "No configuration: the folder is the model"
       - text: "RDF in and out for your digital thread"
-    snippet_label: terminal
     image: /assets/images/sysmantic-automation.jpg
     image_label: "Terminal"
     image_alt: "sysmantic check, evaluate and query on the Apollo 11 model in a terminal"
-    snippet: |
-      sysmantic check
-      sysmantic evaluate 'Vehicle::mass' --unit kg
-      sysmantic query 'SELECT ?p WHERE { ?p a sysml:Part }'
-
 editions:
   - feature: "Modeling: editor, checks, values and verdicts, queries"
     cells: [true, true]
