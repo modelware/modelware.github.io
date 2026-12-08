@@ -1,7 +1,7 @@
-{%- comment -%} One feature list with its optional snippet (a /sysmantic tab, or a section of one): include.item, include.heading (h3 or h4). {%- endcomment -%}
+{%- comment -%} One feature list with its optional screenshot and snippet (a /sysmantic tab, or a section of one): include.item, include.heading (h3 or h4). {%- endcomment -%}
 {%- assign item = include.item -%}
 <div class="row">
-    <div class="{% if item.snippet %}col-lg-6 mb-4 mb-lg-0{% else %}col-lg-8 offset-lg-2{% endif %}">
+    <div class="{% if item.image %}col-lg-5 mb-4 mb-lg-0{% elsif item.snippet %}col-lg-6 mb-4 mb-lg-0{% else %}col-lg-8 offset-lg-2{% endif %}">
         <{{ include.heading }}>{{ item.title }}</{{ include.heading }}>
         <p class="sy-summary">{{ item.summary }}</p>
         <ul class="sy-list">
@@ -10,12 +10,20 @@
             {%- endfor %}
         </ul>
     </div>
-    {%- if item.snippet %}
-    <div class="col-lg-6">
+    {%- if item.image or item.snippet %}
+    <div class="{% if item.image %}col-lg-7{% else %}col-lg-6{% endif %}">
+        {%- if item.image %}
+        <a href="{{ item.image | relative_url }}" target="_blank" rel="noopener" class="sy-browser sy-shot" aria-label="Open the screenshot at full size">
+            <div class="sy-browser-bar"><span></span><span></span><span></span><em>{{ item.image_label }}</em></div>
+            <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt }}" loading="lazy" width="1600">
+        </a>
+        {%- endif %}
+        {%- if item.snippet %}
         <div class="sy-code">
             <div class="sy-code-bar"><span></span><span></span><span></span><em>{{ item.snippet_label }}</em></div>
 <pre data-lang="{{ item.snippet_label | split: '.' | last }}">{{ item.snippet | strip | escape }}</pre>
         </div>
+        {%- endif %}
     </div>
     {%- endif %}
 </div>
