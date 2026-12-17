@@ -45,7 +45,16 @@ permalink: /news/fulbright-specialist-egsa
           Under the theme <em>From Complex Systems to Intelligent Systems</em>, it brings together the systems engineering
           research and practice communities of the Middle East and North Africa for two days of international keynotes,
           expert panels, industry demonstrations, and B2B meetings. Registration is free, and in-person seats are limited
-          and subject to confirmation. See the
+          and subject to confirmation.
+        </p>
+        <p class="text-left">
+          The summit will also showcase projects built by EgSA engineers who took Modelware Academy's
+          <a href="https://academy.modelware.io/courses/nsse" target="_blank" rel="noopener">Neurosymbolic Systems Engineering</a>
+          course, applying ontological modeling and AI-assisted engineering to their own systems. The projects will be
+          demonstrated live at the event.
+        </p>
+        <p class="text-left">
+          See the
           <a href="https://www.menacose.org/systems-engineering-summit-egypt-2027" target="_blank" rel="noopener">event page</a>
           for details.
         </p>
