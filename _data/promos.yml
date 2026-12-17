@@ -25,6 +25,13 @@
 ##################################################################
 
 promos:
+- badge: "News"
+  page: /news/fulbright-specialist-egsa
+  title: "Fulbright Specialist at the Egyptian Space Agency"
+  content: "Modelware founder Dr. Maged Elaasar joins the Egyptian Space Agency as a Fulbright Specialist, on technology enablement in systems engineering. The visit includes co-chairing the Systems Engineering Summit Egypt 2027, January 10 to 11 in Cairo and online."
+  button: "Read more"
+  until: 2027-01-11
+
 - badge: "Forum"
   page: /events/onto-nexus-forum-2027
   title: "onto:Nexus Forum 2027: Neurosymbolic Systems Engineering"
